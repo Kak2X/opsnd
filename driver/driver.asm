@@ -518,9 +518,10 @@ Sound_ChkNewSnd_\1:
 	; Only after the range check, these values are subtracted by $80 (SND_BASE).
 	
 	; Range validation
+IF !SLOT_ALL
 	cp   SND_BASE+(Sound_SndListTable_Main.end-Sound_SndListTable_Main)/5	; SndId >= EOL?
 	jp   nc, Sound_StopAll_\1		; If so, jump
-	
+ENDC
 	; Index the sound list, where each entry is 5 bytes long.
 	; HL = Sound_SndHeaderTable[SndId - $80]
 	sub  a, SND_BASE				; Remove SND_BASE from the id
